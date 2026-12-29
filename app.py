@@ -1,6 +1,20 @@
 import streamlit as st
 import pandas as pd
 
+st.markdown("""
+<style>
+.stApp {
+    background-image: linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.78)),
+        url("https://raw.githubusercontent.com/rodrigoribeirodeoliveiradolla2-coder/clientes/main/AEE093CD-A81C-4B17-8E0C-99C7A13057C8.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: #000;
+}
+</style>
+""", unsafe_allow_html=True)
+
 st.title("Rodrigo Mid-Car")
 
 if "lista" not in st.session_state:
