@@ -3,14 +3,19 @@ import pandas as pd
 
 st.markdown("""
 <style>
+@keyframes balanca {
+    0%   { background-position: center, 8% center; }
+    50%  { background-position: center, 92% center; }
+    100% { background-position: center, 8% center; }
+}
 .stApp {
-    background-image: linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.78)),
+    background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
         url("https://raw.githubusercontent.com/rodrigoribeirodeoliveiradolla2-coder/clientes/main/AEE093CD-A81C-4B17-8E0C-99C7A13057C8.png");
-    background-size: contain;
+    background-size: cover, contain;
     background-repeat: no-repeat;
-    background-position: center;
     background-attachment: fixed;
     background-color: #000;
+    animation: balanca 12s ease-in-out infinite;
 }
 </style>
 """, unsafe_allow_html=True)
