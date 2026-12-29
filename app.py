@@ -3,19 +3,22 @@ import pandas as pd
 
 st.markdown("""
 <style>
-@keyframes balanca {
-    0%   { background-position: center, 8% center; }
-    50%  { background-position: center, 92% center; }
-    100% { background-position: center, 8% center; }
+@keyframes pingX {
+    from { background-position-x: 0%, 0%; }
+    to   { background-position-x: 0%, 100%; }
+}
+@keyframes pingY {
+    from { background-position-y: 0%, 0%; }
+    to   { background-position-y: 0%, 100%; }
 }
 .stApp {
     background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
         url("https://raw.githubusercontent.com/rodrigoribeirodeoliveiradolla2-coder/clientes/main/AEE093CD-A81C-4B17-8E0C-99C7A13057C8.png");
-    background-size: cover, contain;
+    background-size: cover, auto 45%;
     background-repeat: no-repeat;
     background-attachment: fixed;
     background-color: #000;
-    animation: balanca 12s ease-in-out infinite;
+    animation: pingX 9s linear infinite alternate, pingY 6s linear infinite alternate;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -29,26 +32,42 @@ def reais(v):
     return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 CARROS = {
-    "Chevrolet": ["Onix", "Prisma", "Celta", "Corsa", "Cruze", "Tracker", "Montana", "S10"],
-    "Fiat": ["Uno", "Palio", "Siena", "Strada", "Mobi", "Argo", "Cronos", "Toro"],
-    "Volkswagen": ["Gol", "Fox", "Polo", "Voyage", "Saveiro", "Virtus", "T-Cross", "Nivus"],
-    "Ford": ["Ka", "Fiesta", "Focus", "EcoSport", "Ranger"],
-    "Renault": ["Clio", "Sandero", "Logan", "Kwid", "Duster"],
-    "Honda": ["Civic", "Fit", "City", "HR-V"],
-    "Toyota": ["Corolla", "Etios", "Yaris", "Hilux"],
-    "Hyundai": ["HB20", "Creta", "i30"],
-    "Peugeot": ["206", "207", "208", "2008"],
-    "Nissan": ["March", "Versa", "Kicks", "Frontier"],
-    "Jeep": ["Renegade", "Compass"],
-    "Citroën": ["C3", "C4 Cactus"],
+    "Audi": ["A3", "A4", "A5", "Q3", "Q5", "TT"],
+    "BMW": ["Série 1", "Série 3", "Série 5", "X1", "X3", "X5"],
+    "BYD": ["Dolphin", "Seal", "Song Plus", "Yuan Plus"],
+    "Caoa Chery": ["Arrizo 6", "Celer", "QQ", "Tiggo 5x", "Tiggo 7", "Tiggo 8"],
+    "Chevrolet": ["Agile", "Astra", "Blazer", "Camaro", "Captiva", "Celta", "Classic", "Cobalt", "Corsa", "Cruze", "Equinox", "Joy", "Kadett", "Malibu", "Meriva", "Montana", "Monza", "Omega", "Onix", "Opala", "Prisma", "S10", "Sonic", "Spin", "Tracker", "Trailblazer", "Vectra", "Zafira"],
+    "Citroën": ["Aircross", "Berlingo", "C3", "C4 Cactus", "C4 Lounge", "C4 Pallas", "Jumpy", "Xsara Picasso"],
+    "Dodge": ["Journey", "Ram"],
+    "Fiat": ["147", "500", "Argo", "Bravo", "Cronos", "Doblò", "Fastback", "Fiorino", "Grand Siena", "Idea", "Linea", "Mobi", "Palio", "Pulse", "Punto", "Siena", "Stilo", "Strada", "Toro", "Uno"],
+    "Ford": ["Belina", "Corcel", "Courier", "Del Rey", "EcoSport", "Edge", "Escort", "Fiesta", "Focus", "Fusion", "Ka", "Maverick", "Ranger", "Territory"],
+    "GWM": ["Haval H6", "Ora 03"],
+    "Honda": ["Accord", "City", "Civic", "CR-V", "Fit", "HR-V", "WR-V"],
+    "Hyundai": ["Azera", "Creta", "Elantra", "HB20", "HB20S", "HR", "i30", "ix35", "Santa Fe", "Tucson", "Veloster"],
+    "JAC": ["J3", "J5", "J6", "T40"],
+    "Jeep": ["Cherokee", "Commander", "Compass", "Renegade", "Wrangler"],
+    "Kia": ["Bongo", "Cerato", "Picanto", "Sorento", "Soul", "Sportage", "Stonic"],
+    "Land Rover": ["Defender", "Discovery", "Evoque", "Freelander"],
+    "Mercedes-Benz": ["Classe A", "Classe C", "Classe E", "GLA", "GLC", "Sprinter"],
+    "Mitsubishi": ["ASX", "Eclipse Cross", "L200 Triton", "Lancer", "Outlander", "Pajero", "Pajero Sport", "Pajero TR4"],
+    "Nissan": ["Frontier", "Kicks", "Livina", "March", "Sentra", "Tiida", "Versa"],
+    "Peugeot": ["205", "206", "207", "208", "307", "308", "408", "2008", "3008", "Expert", "Partner"],
+    "Porsche": ["911", "Cayenne", "Macan"],
+    "Renault": ["Captur", "Clio", "Duster", "Fluence", "Kangoo", "Kwid", "Logan", "Master", "Megane", "Oroch", "Sandero", "Scenic", "Stepway"],
+    "Subaru": ["Forester", "Impreza", "XV"],
+    "Suzuki": ["Grand Vitara", "Jimny", "S-Cross", "Swift", "Vitara"],
+    "Toyota": ["Camry", "Corolla", "Corolla Cross", "Etios", "Hilux", "RAV4", "SW4", "Yaris"],
+    "Troller": ["T4"],
+    "Volkswagen": ["Amarok", "Fox", "Fusca", "Gol", "Golf", "Jetta", "Kombi", "Nivus", "Parati", "Passat", "Polo", "Santana", "Saveiro", "T-Cross", "Taos", "Tiguan", "up!", "Virtus", "Voyage"],
+    "Volvo": ["S60", "XC40", "XC60", "XC90"],
 }
 
-marca = st.selectbox("Marca", list(CARROS.keys()) + ["Outra"])
+marca = st.selectbox("Marca", sorted(CARROS.keys()) + ["Outra"])
 if marca == "Outra":
     marca = st.text_input("Digite a marca")
     modelo = st.text_input("Digite o modelo")
 else:
-    modelo = st.selectbox("Modelo", CARROS[marca] + ["Outro"])
+    modelo = st.selectbox("Modelo", sorted(CARROS[marca]) + ["Outro"])
     if modelo == "Outro":
         modelo = st.text_input("Digite o modelo")
 
