@@ -12,11 +12,13 @@ def reais(v):
 with st.form("novo_cliente", clear_on_submit=True):
     nome = st.text_input("Nome do cliente")
     carro = st.text_input("Carro")
-    valor = st.number_input("Valor do serviço (R$)", min_value=0.0, step=50.0)
-    custo = st.number_input("Custo (R$)", min_value=0.0, step=50.0)
+    valor = st.number_input("Valor do serviço (R$)", min_value=0.0, step=50.0, value=None, placeholder="0,00")
+    custo = st.number_input("Custo (R$)", min_value=0.0, step=50.0, value=None, placeholder="0,00")
     enviar = st.form_submit_button("Registrar")
 
 if enviar and nome:
+    valor = valor or 0.0
+    custo = custo or 0.0
     st.session_state.lista.append({
         "Cliente": nome,
         "Carro": carro,
