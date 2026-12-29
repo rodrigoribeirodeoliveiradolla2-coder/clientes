@@ -1,13 +1,30 @@
 import streamlit as st
+import pandas as pd
 
-st.title("Controle de clientes")
+st.title("Rodrigo Mid-Car")
 
-if "clientes" not in st.session_state:
-    st.session_state.clientes = 0
+if "lista" not in st.session_state:
+    st.session_state.lista = []
 
-novos = st.number_input("Quantos clientes chegaram?", min_value=0, step=1)
+with st.form("novo_cliente", clear_on_submit=True):
+    nome = st.text_input("Nome do cliente")
+    carro = st.text_input("Carro")
+    valor = st.number_input("Valor do serviço (R$)", min_value=0.0, step=50.0)
+    custo = st.number_input("Custo (R$)", min_value=0.0, step=50.0)
+    enviar = st.form_submit_button("Registrar")
 
-if st.button("Somar"):
-    st.session_state.clientes += int(novos)
+if enviar and nome:
+    st.session_state.lista.append({
+        "Cliente": nome,
+        "Carro": carro,
+        "Valor": valor,
+        "Custo": custo,
+        "Lucro": valor - custo,
+    })
 
-st.write("Total de clientes:", st.session_state.clientes)
+st.write("Total de clientes:", len(st.session_state.lista))
+
+if st.session_state.lista:
+    df = pd.DataFrame(st.session_state.lista)
+    st.dataframe(df)
+    st.write("Lucro total: R$", df["Lucro"].sum())
