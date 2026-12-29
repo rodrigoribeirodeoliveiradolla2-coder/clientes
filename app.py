@@ -6,6 +6,9 @@ st.title("Rodrigo Mid-Car")
 if "lista" not in st.session_state:
     st.session_state.lista = []
 
+def reais(v):
+    return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
 with st.form("novo_cliente", clear_on_submit=True):
     nome = st.text_input("Nome do cliente")
     carro = st.text_input("Carro")
@@ -26,5 +29,8 @@ st.write("Total de clientes:", len(st.session_state.lista))
 
 if st.session_state.lista:
     df = pd.DataFrame(st.session_state.lista)
-    st.dataframe(df)
-    st.write("Lucro total: R$", df["Lucro"].sum())
+    bonito = df.copy()
+    for col in ["Valor", "Custo", "Lucro"]:
+        bonito[col] = bonito[col].apply(reais)
+    st.dataframe(bonito)
+    st.write("Lucro total:", reais(df["Lucro"].sum()))
